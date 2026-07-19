@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hankilimaya Lonko — Des équipes d'agents IA qui travaillent pour votre entreprise 24h/24</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060f;--bg-2:#080b1c;
+  --panel:rgba(20,28,58,0.55);--panel-solid:#0d1230;
+  --line:rgba(120,150,255,0.16);--line-2:rgba(150,120,255,0.20);
+  --blue:#4a8cff;--blue-bright:#5b9dff;--violet:#9a6cff;--violet-bright:#b98cff;--cyan:#4fd6ff;
+  --ink:#eef2ff;--muted:#98a3c8;--muted-2:#6b76a0;--ok:#5fe0a0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;line-height:1.08}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:'JetBrains Mono';font-size:12px;letter-spacing:0.24em;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:18px;font-weight:500}
+#globe{position:fixed;inset:0;z-index:0;opacity:0.9}
+.aurora{position:fixed;z-index:0;border-radius:50%;filter:blur(130px);pointer-events:none;opacity:.55}
+.aurora.a{width:620px;height:620px;background:radial-gradient(circle,#3a5cff,transparent 70%);top:-200px;left:50%;transform:translateX(-50%)}
+.aurora.b{width:500px;height:500px;background:radial-gradient(circle,#8a4cff,transparent 70%);top:20%;right:-180px}
+.aurora.c{width:480px;height:480px;background:radial-gradient(circle,#4fd6ff,transparent 70%);bottom:5%;left:-160px}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:var(--panel);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;backdrop-filter:blur(18px);background:rgba(5,6,15,0.6);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:13px}
+.logo svg{filter:drop-shadow(0 0 12px rgba(90,157,255,.6))}
+.logo .full{display:flex;flex-direction:column;line-height:1.05;font-family:'Space Grotesk';font-weight:700;font-size:17px}
+.logo .full small{font-family:'JetBrains Mono';font-weight:400;font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.navlinks{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.navlinks a{transition:color .15s}.navlinks a:hover{color:var(--ink)}
+.navactions{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer;border:none;font-family:'Inter';transition:transform .18s ease,box-shadow .18s ease,background .2s}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 26px rgba(90,110,255,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(120,110,255,.6)}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--violet);color:#fff;background:rgba(150,120,255,.08)}
+nav .btn{padding:10px 18px}
+.burger{display:none;background:none;border:none;color:var(--ink);font-size:24px;cursor:pointer}
+header{position:relative;z-index:3;padding:150px 0 40px;text-align:center}
+.hero-status{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:100px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--muted);margin-bottom:34px;font-family:'JetBrains Mono';backdrop-filter:blur(10px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+header h1{font-size:clamp(40px,7vw,82px);font-weight:700;max-width:16ch;margin:0 auto;text-shadow:0 4px 40px rgba(90,120,255,.35)}
+header h1 .accent{background:linear-gradient(110deg,var(--cyan),var(--blue-bright) 40%,var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+header p.lede{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:52ch;margin:26px auto 40px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:15px 30px;font-size:15px}
+.floaters{position:absolute;inset:0;z-index:2;pointer-events:none}
+.floater{position:absolute;width:82px;height:82px;border-radius:20px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,rgba(90,120,255,.22),rgba(150,110,255,.10));border:1px solid rgba(150,170,255,.28);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(20,30,90,.55),inset 0 1px 0 rgba(255,255,255,.18);animation:float 7s ease-in-out infinite}
+.floater span{filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.f1{top:32%;left:6%;animation-delay:0s}
+.f2{top:24%;left:16%;width:64px;height:64px;font-size:28px;animation-delay:1.4s}
+.f3{top:44%;right:7%;animation-delay:.8s}
+.f4{top:26%;right:16%;width:66px;height:66px;font-size:28px;animation-delay:2.1s}
+.f5{top:56%;left:11%;width:70px;height:70px;font-size:30px;animation-delay:1.1s}
+.f6{top:58%;right:12%;width:60px;height:60px;font-size:26px;animation-delay:.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+section{position:relative;z-index:3;padding:100px 0}
+.sec-head{max-width:60ch;margin:0 auto 56px;text-align:center}
+.sec-head h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:17px}
+.demo-lift{margin-top:-10px;position:relative;z-index:5}
+.demo-shell{overflow:hidden}
+.demo-title{text-align:center;padding:26px 20px 6px;font-family:'Space Grotesk';font-size:22px;font-weight:600}
+.demo-top{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;justify-content:center}
+.tab{padding:11px 18px;border-radius:12px;font-size:14px;cursor:pointer;color:var(--muted);border:1px solid transparent;transition:all .16s;font-weight:500;display:flex;align-items:center;gap:9px}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.tab.active{background:linear-gradient(120deg,rgba(90,120,255,.2),rgba(150,110,255,.16));color:#fff;border-color:var(--line-2);box-shadow:0 0 20px rgba(120,120,255,.25)}
+.tab .em{font-size:17px}
+.demo-body{display:grid;grid-template-columns:1.25fr 1fr;min-height:440px;border-top:1px solid var(--line)}
+/* ===== animated office scene ===== */
+.scene{position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 0,rgba(30,40,90,.5),rgba(4,6,18,.95));border-right:1px solid var(--line)}
+.scene-caption{position:absolute;top:16px;left:18px;z-index:6;font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.04em;color:var(--cyan);background:rgba(5,8,22,.6);border:1px solid var(--line);padding:6px 12px;border-radius:100px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px}
+.scene-caption .rec{width:7px;height:7px;border-radius:50%;background:#ff5f6e;box-shadow:0 0 10px #ff5f6e;animation:pulse 1.4s infinite}
+.stage{position:absolute;inset:0}
+.stage svg{width:100%;height:100%;display:block}
+/* desk generic pieces */
+.floaty{animation:deskfloat 4s ease-in-out infinite}
+@keyframes deskfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.spin{transform-origin:center;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink-soft{animation:blinksoft 2s ease-in-out infinite}
+@keyframes blinksoft{0%,100%{opacity:1}50%{opacity:.35}}
+.travel{opacity:0}
+.beam{stroke-dasharray:6 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.type-bar{transform-origin:left center;animation:typebar 1.6s ease-in-out infinite}
+@keyframes typebar{0%,100%{transform:scaleX(.3)}50%{transform:scaleX(1)}}
+.pop{animation:pop .5s ease both}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.tick{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* right panel: live status */
+.result{padding:24px;background:rgba(13,18,48,.5)}
+.rlabel{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.act-row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:10px;border-radius:12px;background:rgba(8,11,30,.6);border:1px solid var(--line);opacity:0;transform:translateX(10px);animation:slidein .4s forwards}
+@keyframes slidein{to{opacity:1;transform:none}}
+.act-row .ai{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;flex-shrink:0;background:linear-gradient(145deg,rgba(90,120,255,.25),rgba(150,110,255,.12));border:1px solid var(--line-2)}
+.act-row .atxt{font-size:13px;flex:1}
+.act-row .astate{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.act-row.done .astate{color:var(--ok)}
+.act-row .sdot{width:6px;height:6px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.act-row.done .sdot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.act-row.busy .sdot{background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulse 1s infinite}
+.result-card{background:rgba(8,11,30,.7);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;opacity:0;animation:in .4s forwards}
+.result-card h4{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.result-card p{font-size:12.5px;color:var(--muted)}
+.badge{font-family:'JetBrains Mono';font-size:10px;padding:3px 8px;border-radius:7px;background:rgba(95,224,160,.12);color:var(--ok);border:1px solid rgba(95,224,160,.28)}
+@keyframes in{to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:28px;transition:transform .22s,border-color .22s;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;inset:0;border-radius:20px;opacity:0;transition:opacity .3s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0),rgba(120,140,255,.12),transparent 60%)}
+.card:hover{transform:translateY(-5px);border-color:var(--line-2)}
+.card:hover::after{opacity:1}
+.card .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;background:linear-gradient(145deg,rgba(90,120,255,.2),rgba(150,110,255,.1));border:1px solid var(--line-2)}
+.card h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.card.more,.case.more{background:linear-gradient(160deg,rgba(90,120,255,.10),rgba(150,110,255,.05));border-style:dashed;border-color:var(--line-2)}
+.case.more .tag{opacity:.9}
+.card .prob{font-size:13px;color:var(--muted);margin-bottom:14px}
+.card .sol{font-size:14px;opacity:.92}
+.card .roi{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:'JetBrains Mono';font-size:12px;background:linear-gradient(90deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.step{padding:32px 26px;border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:none}
+.step .num{font-family:'JetBrains Mono';font-size:26px;font-weight:700;margin-bottom:16px;background:linear-gradient(120deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.step h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.step p{font-size:14px;color:var(--muted)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why{display:flex;gap:14px;padding:24px}
+.why .chk{flex-shrink:0;font-size:18px;background:linear-gradient(120deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.why h4{font-size:15.5px;font-weight:600;margin-bottom:4px}
+.why p{font-size:13.5px;color:var(--muted)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{padding:26px;transition:transform .2s,border-color .2s}
+.case:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.case .tag{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.case h3{font-size:18px;margin:10px 0 8px;font-weight:600}
+.case p{font-size:13.5px;color:var(--muted)}
+.tech{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tech span{padding:12px 22px;border:1px solid var(--line);border-radius:100px;font-family:'JetBrains Mono';font-size:13.5px;color:var(--muted);background:rgba(255,255,255,.02);transition:all .16s;backdrop-filter:blur(8px)}
+.tech span:hover{color:#fff;border-color:var(--line-2);box-shadow:0 0 16px rgba(120,120,255,.25)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{padding:32px;display:flex;flex-direction:column;position:relative}
+.price.feat{border-color:var(--line-2);background:linear-gradient(180deg,rgba(90,110,255,.10),var(--panel));box-shadow:0 20px 60px rgba(60,60,180,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.price.feat::before{content:'Le plus choisi';position:absolute;top:-12px;left:32px;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--blue),var(--violet));padding:5px 13px;border-radius:100px;box-shadow:0 6px 18px rgba(100,100,255,.5)}
+.pname{font-family:'Space Grotesk';font-size:21px;font-weight:600}
+.pdesc{font-size:13.5px;color:var(--muted);margin:8px 0 18px;min-height:40px}
+.pprice{font-family:'Space Grotesk';font-size:27px;font-weight:700}
+.price ul{list-style:none;margin:20px 0 26px;flex:1}
+.price li{font-size:13.5px;opacity:.88;padding:7px 0 7px 24px;position:relative}
+.price li::before{content:'✓';position:absolute;left:0;background:linear-gradient(120deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:700}
+.price .btn{width:100%;justify-content:center}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about blockquote{font-family:'Space Grotesk';font-size:clamp(23px,3.2vw,32px);font-weight:500;line-height:1.35;border-left:3px solid var(--violet);padding-left:26px}
+.about blockquote .accent{background:linear-gradient(110deg,var(--cyan),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.about .body{color:var(--muted);font-size:15.5px}
+.about .body p{margin-bottom:14px}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.contact-form{padding:36px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px;font-family:'JetBrains Mono';letter-spacing:.03em}
+.field input,.field textarea,.field select{width:100%;padding:13px 15px;border-radius:12px;background:rgba(5,7,20,.6);border:1px solid var(--line);color:var(--ink);font-size:14.5px;font-family:'Inter';transition:border .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(150,110,255,.15)}
+.field textarea{resize:vertical;min-height:110px}
+.textarea-wrap{position:relative}
+.textarea-wrap textarea{padding-right:52px}
+.mic-btn{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);background:linear-gradient(145deg,rgba(90,120,255,.25),rgba(150,110,255,.12));color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;transition:transform .15s,box-shadow .15s}
+.mic-btn:hover{transform:scale(1.08)}
+.mic-btn.rec{background:linear-gradient(145deg,#ff5f6e,#ff8f5f);box-shadow:0 0 0 0 rgba(255,95,110,.6);animation:micpulse 1.3s infinite}
+@keyframes micpulse{70%{box-shadow:0 0 0 12px rgba(255,95,110,0)}100%{box-shadow:0 0 0 0 rgba(255,95,110,0)}}
+.mic-hint{font-size:11.5px;color:var(--muted);margin-top:7px;font-family:'JetBrains Mono';min-height:14px}
+.contact-side{display:flex;flex-direction:column;gap:14px}
+.cline{display:flex;align-items:center;gap:14px;padding:18px}
+.cic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex-shrink:0;background:linear-gradient(145deg,rgba(90,120,255,.2),rgba(150,110,255,.1));border:1px solid var(--line-2)}
+.cline .cl{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono'}
+.cline .cv{font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:44px 0;position:relative;z-index:3}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.foot .muted{color:var(--muted);font-size:13px}
+@media(max-width:900px){
+  .grid,.why-grid,.cases,.prices{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .demo-body{grid-template-columns:1fr}
+  .terminal{border-right:none;border-bottom:1px solid var(--line)}
+  .about-wrap,.contact-wrap{grid-template-columns:1fr;gap:32px}
+  .navlinks{display:none}.burger{display:block}.floater{display:none}
+}
+@media(max-width:560px){
+  .grid,.why-grid,.cases,.prices,.steps{grid-template-columns:1fr}
+  .step{border-right:none;border-bottom:1px solid var(--line)}
+  .navactions .btn-ghost{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;scroll-behavior:auto}.dot,.floater{animation:none}}
+</style>
+</head>
+<body>
+
+<canvas id="globe"></canvas>
+<div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
+<div class="grain"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="hlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd6ff"/><stop offset="1" stop-color="#b98cff"/></linearGradient>
+</defs></svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <rect x="7" y="8" width="4.5" height="24" rx="2.2" fill="url(#hlg)"/>
+        <rect x="20" y="8" width="4.5" height="24" rx="2.2" fill="url(#hlg)"/>
+        <rect x="7" y="17.7" width="17.5" height="4.5" rx="2.2" fill="url(#hlg)"/>
+        <rect x="27" y="15" width="4.5" height="17" rx="2.2" fill="url(#hlg)"/>
+      </svg>
+      <span class="full">Hankilimaya Lonko<small>Agents IA d'entreprise</small></span>
+    </a>
+    <div class="navlinks">
+      <a href="#solutions">Solutions</a>
+      <a href="#process">Comment ça fonctionne ?</a>
+      <a href="#why">Pourquoi HL ?</a>
+      <a href="#cas">Cas d'usage</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navactions">
+      <a href="#demo" class="btn btn-ghost">Demander une démo</a>
+      <a href="#contact" class="btn btn-primary">Parler à un expert</a>
+    </div>
+    <button class="burger" onclick="var n=document.querySelector('.navlinks');n.style.display=n.style.display==='flex'?'none':'flex'">☰</button>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="floaters">
+    <div class="floater f1"><span>🧑‍💼</span></div>
+    <div class="floater f2"><span>💬</span></div>
+    <div class="floater f3"><span>🧾</span></div>
+    <div class="floater f4"><span>📊</span></div>
+    <div class="floater f5"><span>🤝</span></div>
+    <div class="floater f6"><span>📨</span></div>
+  </div>
+  <div class="wrap">
+    <div class="hero-status"><span class="dot"></span> Équipes d'agents en activité — 24 h / 24, 7 j / 7</div>
+    <h1>Des équipes d'<span class="accent">agents IA</span> qui travaillent pour votre entreprise 24h/24.</h1>
+    <p class="lede">Votre partenaire stratégique en Afrique pour une automatisation intelligente et sur mesure. Nos agents lisent, répondent, analysent et exécutent pendant que vos équipes avancent sur l'essentiel.</p>
+    <div class="hero-cta">
+      <a href="#demo" class="btn btn-primary btn-lg">Demander une démonstration →</a>
+      <a href="#contact" class="btn btn-ghost btn-lg">Parler à un expert</a>
+    </div>
+  </div>
+</header>
+
+<section id="demo" style="padding-top:34px">
+  <div class="wrap demo-lift">
+    <div class="glass demo-shell">
+      <div class="demo-title">Nos agents IA spécialisés au travail</div>
+      <div class="demo-top" id="demo-tabs"></div>
+      <div class="demo-body">
+        <div class="scene">
+          <div class="scene-caption"><span class="rec"></span><span id="scene-name">Agent RH — en action</span></div>
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="result">
+          <div class="rlabel">Activité en direct</div>
+          <div id="acts"></div>
+          <div id="result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Solutions par métier</div>
+      <h2>Un agent pour chaque fonction de l'entreprise</h2>
+      <p>Chaque agent est spécialisé, entraîné sur vos process et connecté à vos outils. Vous choisissez ceux dont vous avez besoin.</p>
+    </div>
+    <div class="grid" id="sol-grid"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Notre méthode</div><h2>De votre besoin à des agents opérationnels</h2></div>
+    <div class="glass steps">
+      <div class="step"><div class="num">01</div><h3>Analyse</h3><p>Nous cartographions vos process et repérons les tâches à fort potentiel d'automatisation.</p></div>
+      <div class="step"><div class="num">02</div><h3>Conception</h3><p>Nous construisons des agents sur mesure, connectés à vos outils et vos données.</p></div>
+      <div class="step"><div class="num">03</div><h3>Déploiement</h3><p>Mise en production progressive, avec validation humaine sur les décisions clés.</p></div>
+      <div class="step"><div class="num">04</div><h3>Amélioration</h3><p>Suivi des performances et optimisation continue de vos agents dans le temps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Pourquoi HL</div><h2>Ce qui nous distingue</h2></div>
+    <div class="why-grid" id="why-grid"></div>
+  </div>
+</section>
+
+<section id="cas">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Cas d'usage</div><h2>Là où nos agents font la différence</h2></div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section id="tech" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Technologies</div><h2>Bâti sur des fondations solides et éprouvées</h2></div>
+    <div class="tech" id="tech-list"></div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Offres</div>
+      <h2>Un accompagnement adapté à votre taille</h2>
+      <p>Chaque projet est unique. Nos offres servent de repère — le périmètre final est défini ensemble.</p>
+    </div>
+    <div class="prices">
+      <div class="glass price">
+        <div class="pname">Starter</div>
+        <div class="pdesc">Pour tester l'IA sur un premier cas d'usage précis.</div>
+        <div class="pprice">Sur devis</div>
+        <ul><li>1 agent sur mesure</li><li>Connexion à 1 outil (e-mail, WhatsApp…)</li><li>Déploiement guidé</li><li>Support de démarrage</li></ul>
+        <a href="#contact" class="btn btn-ghost" data-devis="Demande de devis — Starter">Demander un devis</a>
+      </div>
+      <div class="glass price feat">
+        <div class="pname">Business</div>
+        <div class="pdesc">Pour automatiser plusieurs fonctions de l'entreprise.</div>
+        <div class="pprice">Sur devis</div>
+        <ul><li>Jusqu'à 5 agents coordonnés</li><li>Intégrations multiples</li><li>Validation humaine configurable</li><li>Tableau de bord d'activité</li><li>Support prioritaire</li></ul>
+        <a href="#contact" class="btn btn-primary" data-devis="Demande de devis — Business">Demander un devis</a>
+      </div>
+      <div class="glass price">
+        <div class="pname">Enterprise</div>
+        <div class="pdesc">Pour un déploiement à grande échelle et sécurisé.</div>
+        <div class="pprice">Sur devis</div>
+        <ul><li>Agents illimités</li><li>Sécurité & hébergement dédiés</li><li>Accès et rôles personnalisés</li><li>Suivi et amélioration continue</li><li>Accompagnement dédié</li></ul>
+        <a href="#contact" class="btn btn-ghost" data-devis="Demande de devis — Enterprise">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="wrap about">
+    <div class="about-wrap">
+      <blockquote>Faire de l'Afrique un <span class="accent">leader de l'intelligence artificielle</span>, un agent à la fois.</blockquote>
+      <div class="body">
+        <p>Hankilimaya Lonko est née d'une conviction simple : la productivité des entreprises ne devrait plus être limitée par le temps humain disponible.</p>
+        <p>Nous concevons des agents IA qui prennent en charge les tâches répétitives et chronophages, pour libérer les équipes et accélérer la croissance — avec des technologies de pointe et un ancrage local.</p>
+        <p>Notre ambition dépasse l'outil : accompagner une nouvelle génération d'organisations qui placent l'IA au cœur de leur manière de travailler.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Parlons de vos agents</h2>
+      <p>Dites-nous où vous perdez du temps aujourd'hui. Nous vous montrons ce que des agents IA changeraient.</p>
+    </div>
+    <div class="contact-wrap">
+      <form class="glass contact-form" id="hl-form">
+        <input type="hidden" name="access_key" value="ff930da2-d1ce-4da7-9bf0-3fa2404bb48b">
+        <input type="hidden" name="subject" value="Nouvelle demande — site Hankilimaya Lonko">
+        <input type="hidden" name="from_name" value="Site Hankilimaya Lonko">
+        <input type="hidden" name="Message d'accueil" value="Bonjour, une nouvelle demande vient d'être envoyée depuis le site Hankilimaya Lonko. Voici les détails ci-dessous :">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="field"><label>Nom complet</label><input type="text" name="Nom" required placeholder="Votre nom"></div>
+        <div class="field"><label>Entreprise</label><input type="text" name="Entreprise" placeholder="Nom de l'entreprise"></div>
+        <div class="field"><label>E-mail professionnel</label><input type="email" name="email" required placeholder="vous@entreprise.com"></div>
+        <div class="field"><label>Votre numéro WhatsApp</label><input type="tel" name="WhatsApp" placeholder="+224 6XX XX XX XX"></div>
+        <div class="field"><label>Type de demande</label>
+          <select name="Type de demande" id="req-type"><option>Demande de démonstration</option><option>Demande de devis — Starter</option><option>Demande de devis — Business</option><option>Demande de devis — Enterprise</option><option>Autre question</option></select>
+        </div>
+        <div class="field"><label>Fonction ciblée</label>
+          <select name="Fonction ciblée"><option>Sélectionner…</option><option>Service client</option><option>Commercial</option><option>RH</option><option>Comptabilité</option><option>Marketing</option><option>Logistique</option><option>Juridique</option><option>Direction générale</option><option>Autre</option></select>
+        </div>
+        <div class="field"><label>Votre besoin</label>
+          <div class="textarea-wrap">
+            <textarea name="Message" id="besoin-field" placeholder="Décrivez la tâche ou le problème à automatiser… ou cliquez sur le micro pour parler."></textarea>
+            <button type="button" class="mic-btn" id="mic-btn" title="Dicter à la voix" aria-label="Dicter à la voix">🎤</button>
+          </div>
+          <div class="mic-hint" id="mic-hint"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" id="submit-btn">Envoyer ma demande</button>
+        <div id="form-msg" style="display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14px"></div>
+      </form>
+      <div class="contact-side">
+        <div class="glass cline"><div class="cic">✉️</div><div><div class="cl">E-mail</div><div class="cv"><a href="mailto:hankilimayalonko@gmail.com" style="color:inherit">hankilimayalonko@gmail.com</a></div></div></div>
+        <a class="glass cline" href="https://wa.me/224664017482" target="_blank" rel="noopener" style="cursor:pointer"><div class="cic">💬</div><div><div class="cl">WhatsApp</div><div class="cv">+224 664 01 74 82</div></div></a>
+        <a class="glass cline" href="https://wa.me/224664017482?text=Bonjour%2C%20je%20souhaite%20prendre%20rendez-vous%20avec%20Hankilimaya%20Lonko." target="_blank" rel="noopener" style="cursor:pointer"><div class="cic">📅</div><div><div class="cl">Prendre rendez-vous</div><div class="cv">Écrivez-nous sur WhatsApp →</div></div></a>
+        <div class="glass cline"><div class="cic">📍</div><div><div class="cl">Localisation</div><div class="cv">Conakry, Guinée</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <rect x="7" y="8" width="4.5" height="24" rx="2.2" fill="url(#hlg)"/>
+        <rect x="20" y="8" width="4.5" height="24" rx="2.2" fill="url(#hlg)"/>
+        <rect x="7" y="17.7" width="17.5" height="4.5" rx="2.2" fill="url(#hlg)"/>
+        <rect x="27" y="15" width="4.5" height="17" rx="2.2" fill="url(#hlg)"/>
+      </svg>
+      <span class="full">Hankilimaya Lonko<small>Agents IA d'entreprise</small></span>
+    </a>
+    <div class="muted">© <span id="yr"></span> Hankilimaya Lonko — Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const solutions=[
+  {ic:'👥',t:'RH',prob:'Tri des CV et réponses aux candidats trop longs.',sol:'L\'agent trie les candidatures, présélectionne et répond automatiquement.',roi:'−70% de temps de tri'},
+  {ic:'💬',t:'Service client',prob:'Files d\'attente et messages sans réponse le soir.',sol:'Réponses instantanées 24/7, escalade vers un humain si besoin.',roi:'Réponse < 1 min, 24/7'},
+  {ic:'📊',t:'Comptabilité',prob:'Saisie et rapprochement de factures manuels.',sol:'Lecture des factures, saisie, contrôle et alertes automatiques.',roi:'−60% de saisie manuelle'},
+  {ic:'📈',t:'Commercial',prob:'Prospection irrégulière et relances oubliées.',sol:'Qualification des leads, relances personnalisées, mise à jour du CRM.',roi:'+ de rendez-vous qualifiés'},
+  {ic:'🎯',t:'Marketing',prob:'Production de contenu lente et coûteuse.',sol:'Génération de posts, newsletters et analyses de campagnes.',roi:'Contenu × 5 plus rapide'},
+  {ic:'🚚',t:'Logistique',prob:'Suivi des commandes et stocks dispersés.',sol:'Suivi en temps réel, alertes de rupture, coordination des flux.',roi:'Ruptures anticipées'},
+];
+document.getElementById('sol-grid').innerHTML=solutions.map(s=>`<div class="glass card"><div class="ic">${s.ic}</div><h3>Agent ${s.t}</h3><div class="prob">${s.prob}</div><div class="sol">${s.sol}</div><div class="roi">↗ ${s.roi}</div></div>`).join('')
++`<div class="glass card more"><div class="ic">➕</div><h3>Et bien d'autres…</h3><div class="sol">Juridique, direction, achats, recrutement, reporting… Ce ne sont là que des exemples. Nous concevons l'agent qu'il vous faut, sur mesure.</div><div class="roi">↗ Un agent pour chaque besoin</div></div>`;
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
+
+const why=[
+  {t:'Agents sur mesure',d:'Construits pour vos process réels, pas des modèles génériques.'},
+  {t:'Automatisation complète',d:'De la lecture à l\'action : l\'agent va jusqu\'au bout de la tâche.'},
+  {t:'Validation humaine',d:'Vous gardez le contrôle sur les décisions sensibles.'},
+  {t:'Sécurité des données',d:'Vos données restent protégées et confidentielles.'},
+  {t:'Support continu',d:'Un accompagnement dans la durée, pas juste à la livraison.'},
+  {t:'Déploiement rapide',d:'Un premier agent opérationnel en quelques semaines.'},
+];
+document.getElementById('why-grid').innerHTML=why.map(w=>`<div class="glass why"><span class="chk">✦</span><div><h4>${w.t}</h4><p>${w.d}</p></div></div>`).join('');
+
+const cases=[
+  {tag:'Éducation',t:'Une école',d:'Réponses automatiques aux parents, gestion des inscriptions et rappels de paiement.'},
+  {tag:'Finance',t:'Une banque',d:'Assistance client 24/7, détection d\'anomalies et pré-traitement des demandes.'},
+  {tag:'Santé',t:'Un hôpital',d:'Prise de rendez-vous, rappels patients et tri des demandes administratives.'},
+  {tag:'Entreprise',t:'Une PME',d:'Un assistant polyvalent pour l\'e-mail, les devis et le suivi client.'},
+  {tag:'Public',t:'Une administration',d:'Réponses aux usagers et traitement guidé des dossiers courants.'},
+  {tag:'Mobilité',t:'Une société de transport',d:'Suivi des trajets, information voyageurs et coordination logistique.'},
+];
+document.getElementById('cases').innerHTML=cases.map(c=>`<div class="glass case"><div class="tag">${c.tag}</div><h3>${c.t}</h3><p>${c.d}</p></div>`).join('')
++`<div class="glass case more"><div class="tag">Sur mesure</div><h3>Et bien d'autres…</h3><p>Commerce, immobilier, ONG, cabinets, industrie… Quel que soit votre secteur, un agent peut y trouver sa place.</p></div>`;
+
+const tech=['OpenAI','Anthropic','PostgreSQL','FastAPI','Docker','WhatsApp','Gmail','Microsoft 365','Google Workspace'];
+document.getElementById('tech-list').innerHTML=tech.map(t=>`<span>${t}</span>`).join('');
+
+/* ===== Animated office scenes per agent ===== */
+/* Shared SVG helper: a seated agent character at a desk */
+function agentBody(x,y,skin,shirt){return `
+  <g transform="translate(${x},${y})" class="floaty">
+    <ellipse cx="0" cy="86" rx="46" ry="9" fill="rgba(0,0,0,0.35)"/>
+    <!-- chair back -->
+    <rect x="-30" y="18" width="60" height="46" rx="12" fill="#2b3566"/>
+    <!-- body -->
+    <path d="M-26 74 Q-26 40 0 40 Q26 40 26 74 Z" fill="${shirt}"/>
+    <!-- head -->
+    <circle cx="0" cy="20" r="17" fill="${skin}"/>
+    <path d="M-15 12 Q0 -6 15 12 Q10 4 0 4 Q-10 4 -15 12Z" fill="#20264a"/>
+    <!-- headset -->
+    <path d="M-16 18 Q-20 2 0 0 Q20 2 16 18" fill="none" stroke="#8fa4ff" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-20" y="16" width="6" height="9" rx="3" fill="#8fa4ff"/>
+    <rect x="14" y="16" width="6" height="9" rx="3" fill="#8fa4ff"/>
+    <!-- typing arms -->
+    <rect x="-22" y="58" width="16" height="7" rx="3.5" fill="${skin}" class="type-arm-l"/>
+    <rect x="6" y="58" width="16" height="7" rx="3.5" fill="${skin}" class="type-arm-r"/>
+  </g>`;}
+function deskBase(){return `
+  <rect x="70" y="300" width="360" height="16" rx="5" fill="#1a2145"/>
+  <rect x="90" y="316" width="14" height="40" fill="#141b3a"/>
+  <rect x="396" y="316" width="14" height="40" fill="#141b3a"/>`;}
+
+/* Each scene = an SVG string + a timeline of "actions" shown on the right */
+const agents={
+  rh:{name:'Agent RH',icon:'👥',
+    scene:`<svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="scr1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12204d"/><stop offset="1" stop-color="#0a1636"/></linearGradient></defs>
+      ${deskBase()}
+      <!-- monitor with CV cards being sorted -->
+      <g transform="translate(250,150)">
+        <rect x="-120" y="-90" width="240" height="150" rx="12" fill="url(#scr1)" stroke="#33407a"/>
+        <rect x="-120" y="-90" width="240" height="24" rx="10" fill="#1b2a5c"/>
+        <text x="-108" y="-73" font-family="JetBrains Mono" font-size="10" fill="#7fa0ff">candidatures.rh</text>
+        <!-- CV cards -->
+        <g id="rh-cv1"><rect x="-104" y="-52" width="96" height="20" rx="4" fill="#22305f"/><circle cx="-92" cy="-42" r="6" fill="#8fa4ff"/><rect x="-80" y="-46" width="60" height="4" rx="2" fill="#4a5a9c"/><rect x="-80" y="-38" width="40" height="4" rx="2" fill="#3a4680"/></g>
+        <g id="rh-cv2"><rect x="-104" y="-26" width="96" height="20" rx="4" fill="#22305f"/><circle cx="-92" cy="-16" r="6" fill="#7fe0b0"/><rect x="-80" y="-20" width="60" height="4" rx="2" fill="#4a5a9c"/><rect x="-80" y="-12" width="40" height="4" rx="2" fill="#3a4680"/></g>
+        <g id="rh-cv3"><rect x="-104" y="0" width="96" height="20" rx="4" fill="#22305f"/><circle cx="-92" cy="10" r="6" fill="#ffce6b"/><rect x="-80" y="6" width="60" height="4" rx="2" fill="#4a5a9c"/><rect x="-80" y="14" width="40" height="4" rx="2" fill="#3a4680"/></g>
+        <!-- right column: shortlist -->
+        <rect x="6" y="-52" width="100" height="94" rx="6" fill="rgba(95,224,160,0.08)" stroke="rgba(95,224,160,0.3)" stroke-dasharray="4 4"/>
+        <text x="14" y="-40" font-family="JetBrains Mono" font-size="8" fill="#5fe0a0">RETENUS</text>
+        <g id="rh-slot1" opacity="0"><rect x="12" y="-32" width="88" height="16" rx="4" fill="#12351f"/><rect x="20" y="-27" width="50" height="4" rx="2" fill="#5fe0a0"/></g>
+        <g id="rh-slot2" opacity="0"><rect x="12" y="-12" width="88" height="16" rx="4" fill="#12351f"/><rect x="20" y="-7" width="50" height="4" rx="2" fill="#5fe0a0"/></g>
+        <g id="rh-slot3" opacity="0"><rect x="12" y="8" width="88" height="16" rx="4" fill="#12351f"/><rect x="20" y="13" width="50" height="4" rx="2" fill="#5fe0a0"/></g>
+      </g>
+      ${agentBody(140,206,'#e8b98f','#4a5cff')}
+      <!-- flying email at the end -->
+      <g id="rh-mail" opacity="0"><rect x="330" y="70" width="40" height="28" rx="4" fill="#5b9dff"/><path d="M330 74 L350 88 L370 74" fill="none" stroke="#fff" stroke-width="2"/></g>
+    </svg>`,
+    acts:[
+      {ic:'📥',t:'Réception de 12 candidatures',dur:1100},
+      {ic:'🔍',t:'Lecture et analyse des CV',dur:1600,fx:()=>{qs('#rh-cv1').classList.add('blink-soft');qs('#rh-cv2').classList.add('blink-soft');qs('#rh-cv3').classList.add('blink-soft');}},
+      {ic:'⚖️',t:'Comparaison au profil recherché',dur:1500},
+      {ic:'✅',t:'Présélection des meilleurs profils',dur:1600,fx:()=>{['#rh-slot1','#rh-slot2','#rh-slot3'].forEach((s,i)=>setTimeout(()=>{const e=qs(s);e.style.opacity=1;e.classList.add('pop');},i*400));}},
+      {ic:'✉️',t:'Envoi des réponses aux candidats',dur:1400,fx:()=>{const m=qs('#rh-mail');m.style.opacity=1;m.classList.add('travel');m.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate(120px,-40px)',opacity:0}],{duration:1200,fill:'forwards'});}},
+    ],
+    results:[{t:'Présélection prête',badge:'3 retenus',b:'Candidats classés par adéquation, prêts pour entretien.'},
+             {t:'Réponses envoyées',badge:'Automatique',b:'Refus courtois et invitations rédigés et expédiés.'}]},
+
+  com:{name:'Agent Commercial',icon:'📈',
+    scene:`<svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="scr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#122a4d"/><stop offset="1" stop-color="#0a1a36"/></linearGradient></defs>
+      ${deskBase()}
+      <g transform="translate(250,150)">
+        <rect x="-120" y="-90" width="240" height="150" rx="12" fill="url(#scr2)" stroke="#33407a"/>
+        <rect x="-120" y="-90" width="240" height="24" rx="10" fill="#1b2a5c"/>
+        <text x="-108" y="-73" font-family="JetBrains Mono" font-size="10" fill="#7fa0ff">crm.pipeline</text>
+        <!-- lead card -->
+        <g id="co-lead"><rect x="-104" y="-52" width="110" height="40" rx="6" fill="#22305f"/><circle cx="-88" cy="-38" r="8" fill="#8fa4ff"/><rect x="-74" y="-44" width="70" height="4" rx="2" fill="#5a6bb0"/><rect x="-74" y="-34" width="46" height="4" rx="2" fill="#3a4680"/></g>
+        <!-- rising bar chart -->
+        <g transform="translate(20,44)">
+          <rect x="0" y="-20" width="14" height="20" rx="2" fill="#3a4680" id="co-b1"/>
+          <rect x="20" y="-20" width="14" height="20" rx="2" fill="#3a4680" id="co-b2"/>
+          <rect x="40" y="-20" width="14" height="20" rx="2" fill="#3a4680" id="co-b3"/>
+          <rect x="60" y="-20" width="14" height="20" rx="2" fill="#3a4680" id="co-b4"/>
+        </g>
+        <!-- score gauge -->
+        <g id="co-score" opacity="0" transform="translate(56,-30)">
+          <circle r="26" fill="none" stroke="#22305f" stroke-width="6"/>
+          <circle r="26" fill="none" stroke="#5fe0a0" stroke-width="6" stroke-dasharray="163" stroke-dashoffset="30" transform="rotate(-90)"/>
+          <text y="5" text-anchor="middle" font-family="Space Grotesk" font-size="16" font-weight="700" fill="#eef2ff">82</text>
+        </g>
+      </g>
+      ${agentBody(140,206,'#caa079','#6a4cff')}
+      <g id="co-mail" opacity="0"><rect x="330" y="80" width="40" height="28" rx="4" fill="#5b9dff"/><path d="M330 84 L350 98 L370 84" fill="none" stroke="#fff" stroke-width="2"/></g>
+    </svg>`,
+    acts:[
+      {ic:'🎯',t:'Nouveau lead capté',dur:1000,fx:()=>qs('#co-lead').classList.add('pop')},
+      {ic:'🔎',t:'Enrichissement des données',dur:1500,fx:()=>qs('#co-lead').classList.add('blink-soft')},
+      {ic:'📊',t:'Évaluation du potentiel',dur:1700,fx:()=>{['#co-b1','#co-b2','#co-b3','#co-b4'].forEach((s,i)=>setTimeout(()=>{const e=qs(s);const h=[16,26,34,42][i];e.setAttribute('height',h);e.setAttribute('y',-h);e.setAttribute('fill','#5b9dff');},i*250));}},
+      {ic:'⭐',t:'Score attribué : 82/100',dur:1300,fx:()=>{const s=qs('#co-score');s.style.opacity=1;s.classList.add('pop');}},
+      {ic:'✉️',t:'E-mail de contact envoyé',dur:1400,fx:()=>{const m=qs('#co-mail');m.style.opacity=1;m.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate(120px,-46px)',opacity:0}],{duration:1200,fill:'forwards'});}},
+    ],
+    results:[{t:'Lead qualifié',badge:'Priorité haute',b:'Secteur, taille et budget estimés renseignés dans le CRM.'},
+             {t:'Prise de contact',badge:'Relance J+3',b:'E-mail personnalisé expédié, relance automatique planifiée.'}]},
+
+  sav:{name:'Agent SAV',icon:'💬',
+    scene:`<svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="scr3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11224d"/><stop offset="1" stop-color="#0a1636"/></linearGradient></defs>
+      ${deskBase()}
+      <g transform="translate(250,150)">
+        <rect x="-120" y="-90" width="240" height="150" rx="12" fill="url(#scr3)" stroke="#33407a"/>
+        <rect x="-120" y="-90" width="240" height="24" rx="10" fill="#1b2a5c"/>
+        <text x="-108" y="-73" font-family="JetBrains Mono" font-size="10" fill="#7fa0ff">chat.support · 23:47</text>
+        <!-- incoming client bubble -->
+        <g id="sa-in"><rect x="-104" y="-54" width="120" height="30" rx="10" fill="#22305f"/><rect x="-96" y="-46" width="80" height="4" rx="2" fill="#6a7bc0"/><rect x="-96" y="-38" width="54" height="4" rx="2" fill="#4a5a9c"/></g>
+        <!-- tracking check -->
+        <g id="sa-track" opacity="0" transform="translate(-30,-6)"><rect x="-64" y="-4" width="120" height="22" rx="6" fill="rgba(95,180,255,0.1)" stroke="rgba(95,180,255,0.35)"/><circle cx="-50" cy="7" r="5" fill="#5b9dff" class="blink-soft"/><rect x="-38" y="4" width="80" height="5" rx="2" fill="#4a7ad0"/></g>
+        <!-- agent reply bubble typing -->
+        <g id="sa-reply" opacity="0"><rect x="-4" y="22" width="120" height="30" rx="10" fill="#173a2a"/><rect x="6" y="32" width="70" height="5" rx="2" fill="#5fe0a0" class="type-bar"/><rect x="6" y="42" width="46" height="5" rx="2" fill="#3a8a60"/></g>
+      </g>
+      ${agentBody(140,206,'#e0b58a','#3ea0ff')}
+    </svg>`,
+    acts:[
+      {ic:'🌙',t:'Message reçu à 23h47',dur:1100,fx:()=>qs('#sa-in').classList.add('pop')},
+      {ic:'🆔',t:'Identification client & commande',dur:1400},
+      {ic:'🚚',t:'Vérification de la livraison',dur:1600,fx:()=>{const s=qs('#sa-track');s.style.opacity=1;s.classList.add('pop');}},
+      {ic:'⚠️',t:'Retard transporteur détecté',dur:1300},
+      {ic:'💬',t:'Réponse envoyée au client',dur:1500,fx:()=>{const r=qs('#sa-reply');r.style.opacity=1;r.classList.add('pop');}},
+    ],
+    results:[{t:'Réponse immédiate',badge:'< 1 min',b:'Client informé du retard et de la nouvelle date, à toute heure.'},
+             {t:'Suivi assuré',badge:'Traçable',b:'Ticket ouvert, escaladé à un humain si besoin.'}]},
+
+  cpt:{name:'Agent Comptable',icon:'📊',
+    scene:`<svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="scr4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#122a4d"/><stop offset="1" stop-color="#0a1636"/></linearGradient></defs>
+      ${deskBase()}
+      <g transform="translate(250,150)">
+        <rect x="-120" y="-90" width="240" height="150" rx="12" fill="url(#scr4)" stroke="#33407a"/>
+        <rect x="-120" y="-90" width="240" height="24" rx="10" fill="#1b2a5c"/>
+        <text x="-108" y="-73" font-family="JetBrains Mono" font-size="10" fill="#7fa0ff">factures.compta</text>
+        <!-- invoice stack -->
+        <g id="cp-inv"><rect x="-104" y="-52" width="90" height="100" rx="6" fill="#eef2ff"/><rect x="-96" y="-44" width="60" height="5" rx="2" fill="#33407a"/><rect x="-96" y="-32" width="70" height="4" rx="2" fill="#5a6bb0"/><rect x="-96" y="-22" width="50" height="4" rx="2" fill="#5a6bb0"/><rect x="-96" y="30" width="74" height="8" rx="2" fill="#233361"/></g>
+        <!-- scan line -->
+        <rect id="cp-scan" x="-104" y="-52" width="90" height="3" fill="#5fd6ff" opacity="0"/>
+        <!-- ledger rows -->
+        <g transform="translate(6,-46)">
+          <g id="cp-r1" opacity="0"><rect width="100" height="14" rx="3" fill="#17351f"/><rect x="6" y="5" width="60" height="4" rx="2" fill="#5fe0a0"/><path d="M84 7 l4 4 l8 -9" stroke="#5fe0a0" stroke-width="2" fill="none" class="tick"/></g>
+          <g id="cp-r2" opacity="0" transform="translate(0,20)"><rect width="100" height="14" rx="3" fill="#17351f"/><rect x="6" y="5" width="60" height="4" rx="2" fill="#5fe0a0"/><path d="M84 7 l4 4 l8 -9" stroke="#5fe0a0" stroke-width="2" fill="none" class="tick"/></g>
+          <g id="cp-r3" opacity="0" transform="translate(0,40)"><rect width="100" height="14" rx="3" fill="#3a1f1f"/><rect x="6" y="5" width="60" height="4" rx="2" fill="#ff8f8f"/><text x="86" y="11" font-size="11" fill="#ff8f8f">!</text></g>
+        </g>
+      </g>
+      ${agentBody(140,206,'#d9ab82','#8a5cff')}
+      <g id="cp-alert" opacity="0"><circle cx="360" cy="80" r="16" fill="#ff6b6b"/><text x="360" y="86" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">!</text></g>
+    </svg>`,
+    acts:[
+      {ic:'📄',t:'8 factures reçues',dur:1000,fx:()=>qs('#cp-inv').classList.add('pop')},
+      {ic:'🔦',t:'Lecture et extraction des montants',dur:1700,fx:()=>{const s=qs('#cp-scan');s.style.opacity=1;s.animate([{transform:'translateY(0)'},{transform:'translateY(96px)'}],{duration:1400,iterations:1,fill:'forwards'});}},
+      {ic:'🔗',t:'Rapprochement bons de commande',dur:1600,fx:()=>{['#cp-r1','#cp-r2'].forEach((s,i)=>setTimeout(()=>{const e=qs(s);e.style.opacity=1;e.classList.add('pop');},i*350));}},
+      {ic:'🧮',t:'Préparation de la saisie',dur:1300},
+      {ic:'⚠️',t:'1 écart détecté — alerte envoyée',dur:1400,fx:()=>{const r=qs('#cp-r3');r.style.opacity=1;r.classList.add('pop');const a=qs('#cp-alert');a.style.opacity=1;a.classList.add('pop');}},
+    ],
+    results:[{t:'Saisie préparée',badge:'7 conformes',b:'Montants et TVA extraits, prêts à enregistrer.'},
+             {t:'Écart signalé',badge:'Contrôle',b:'Facture non conforme au bon de commande : responsable alerté.'}]},
+};
+
+const tabsEl=document.getElementById('demo-tabs'),stageEl=document.getElementById('stage'),
+  actsEl=document.getElementById('acts'),resEl=document.getElementById('result'),sceneName=document.getElementById('scene-name');
+const order=['rh','com','sav','cpt'];let timers=[];
+const qs=s=>stageEl.querySelector(s);
+function clearTimers(){timers.forEach(t=>clearTimeout(t));timers=[]}
+function play(key){
+  clearTimers();const a=agents[key];
+  [...tabsEl.children].forEach(t=>t.classList.toggle('active',t.dataset.k===key));
+  sceneName.textContent=a.name+' — en action';
+  stageEl.innerHTML=a.scene;actsEl.innerHTML='';resEl.innerHTML='';
+  let acc=500;
+  a.acts.forEach((ac,i)=>{
+    timers.push(setTimeout(()=>{
+      const row=document.createElement('div');row.className='act-row busy';
+      row.innerHTML=`<span class="ai">${ac.ic}</span><span class="atxt">${ac.t}</span><span class="astate"><span class="sdot"></span>en cours</span>`;
+      actsEl.appendChild(row);
+      if(ac.fx)try{ac.fx()}catch(e){}
+      timers.push(setTimeout(()=>{row.classList.remove('busy');row.classList.add('done');
+        row.querySelector('.astate').innerHTML='<span class="sdot"></span>terminé';},ac.dur-250));
+    },acc));
+    acc+=ac.dur;
+  });
+  timers.push(setTimeout(()=>{
+    a.results.forEach((r,ri)=>{timers.push(setTimeout(()=>{
+      const rc=document.createElement('div');rc.className='result-card';
+      rc.innerHTML=`<h4>✅ ${r.t} <span class="badge">${r.badge}</span></h4><p>${r.b}</p>`;resEl.appendChild(rc);
+    },ri*250));});
+  },acc+200));
+}
+order.forEach((k,i)=>{const b=document.createElement('div');b.className='tab'+(i===0?' active':'');b.dataset.k=k;b.innerHTML=`<span class="em">${agents[k].icon}</span>${agents[k].name}`;b.onclick=()=>play(k);tabsEl.appendChild(b);});
+let started=false;
+new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;play('rh');}},{threshold:0.3}).observe(document.getElementById('demo'));
+
+/* ===== Formulaire : envoi via Web3Forms + pré-remplissage devis ===== */
+const reqType=document.getElementById('req-type');
+document.querySelectorAll('[data-devis]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const v=b.getAttribute('data-devis');
+    [...reqType.options].forEach(o=>{if(o.value===v)reqType.value=v;});
+  });
+});
+const hlForm=document.getElementById('hl-form'),formMsg=document.getElementById('form-msg'),submitBtn=document.getElementById('submit-btn');
+function showMsg(text,ok){formMsg.style.display='block';formMsg.textContent=text;
+  formMsg.style.background=ok?'rgba(95,224,160,.12)':'rgba(255,107,107,.12)';
+  formMsg.style.border='1px solid '+(ok?'rgba(95,224,160,.35)':'rgba(255,107,107,.35)');
+  formMsg.style.color=ok?'#5fe0a0':'#ff9b9b';}
+hlForm.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const key=hlForm.querySelector('[name=access_key]').value;
+  submitBtn.disabled=true;const old=submitBtn.textContent;submitBtn.textContent='Envoi en cours…';
+  try{
+    const data=new FormData(hlForm);
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data});
+    const json=await res.json();
+    if(json.success){showMsg('✅ Merci ! Votre demande a bien été reçue. Nous vous recontactons sous 24 h.',true);hlForm.reset();}
+    else{showMsg('❌ Un problème est survenu. Réessayez ou contactez-nous directement par e-mail.',false);}
+  }catch(e){showMsg('❌ Connexion impossible. Vérifiez votre réseau et réessayez.',false);}
+  submitBtn.disabled=false;submitBtn.textContent=old;
+});
+
+/* ===== Dictée vocale sur le champ besoin ===== */
+(function(){
+  const micBtn=document.getElementById('mic-btn'),field=document.getElementById('besoin-field'),hint=document.getElementById('mic-hint');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){micBtn.style.display='none';return;}
+  const rec=new SR();rec.lang='fr-FR';rec.continuous=true;rec.interimResults=true;
+  let listening=false,base='';
+  micBtn.addEventListener('click',()=>{
+    if(listening){rec.stop();return;}
+    base=field.value?field.value.trim()+' ':'';
+    try{rec.start();}catch(e){}
+  });
+  rec.onstart=()=>{listening=true;micBtn.classList.add('rec');micBtn.textContent='⏹️';hint.textContent='🔴 Parlez… je vous écoute.';};
+  rec.onend=()=>{listening=false;micBtn.classList.remove('rec');micBtn.textContent='🎤';hint.textContent='';};
+  rec.onerror=(e)=>{hint.textContent=e.error==='not-allowed'?'⚠️ Autorisez le micro dans votre navigateur pour dicter.':'⚠️ Micro indisponible, écrivez au clavier.';};
+  rec.onresult=(ev)=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;}field.value=base+txt;};
+})();
+
+const cv=document.getElementById('globe'),cx=cv.getContext('2d');
+let W,H,DPR,pts,cxx,cyy,R;const N=260;
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cxx=W/2;cyy=H*0.30;R=Math.min(W,H)*0.42;}
+function build(){pts=[];for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963;pts.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r});}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let ang=0;
+function frame(){
+  cx.clearRect(0,0,W,H);ang+=reduce?0:0.0016;
+  const ca=Math.cos(ang),sa=Math.sin(ang),proj=[];
+  for(const p of pts){const x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y;proj.push({sx:cxx+x*R,sy:cyy+y*R,z,depth:(z+1)/2});}
+  for(let i=0;i<proj.length;i++){const a=proj[i];if(a.z<-0.1)continue;
+    for(let j=i+1;j<i+6&&j<proj.length;j++){const b=proj[j];if(b.z<-0.1)continue;
+      const dx=a.sx-b.sx,dy=a.sy-b.sy,d=Math.hypot(dx,dy);
+      if(d<70*DPR){cx.strokeStyle=`rgba(110,150,255,${0.16*a.depth*(1-d/(70*DPR))})`;cx.lineWidth=DPR;cx.beginPath();cx.moveTo(a.sx,a.sy);cx.lineTo(b.sx,b.sy);cx.stroke();}}}
+  for(const p of proj){if(p.z<-0.1)continue;const g=p.depth;cx.fillStyle=`rgba(${120+g*80},${170+g*40},255,${0.3+g*0.55})`;cx.beginPath();cx.arc(p.sx,p.sy,(0.8+g*1.8)*DPR,0,7);cx.fill();}
+  requestAnimationFrame(frame);
+}
+resize();build();frame();addEventListener('resize',resize);
+</script>
+</body>
+</html>
