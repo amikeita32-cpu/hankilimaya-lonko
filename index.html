@@ -685,22 +685,36 @@ hlForm.addEventListener('submit',async ev=>{
   submitBtn.disabled=false;submitBtn.textContent=old;
 });
 
-/* ===== Dictée vocale sur le champ besoin ===== */
+/* ===== Dictée vocale : micro sur PC, astuce clavier sur mobile ===== */
 (function(){
   const micBtn=document.getElementById('mic-btn'),field=document.getElementById('besoin-field'),hint=document.getElementById('mic-hint');
+  const isMobile=/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent)||('ontouchstart' in window && window.matchMedia('(max-width:900px)').matches);
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){micBtn.style.display='none';return;}
+  // Sur mobile : pas de bouton micro (buggé), on guide vers le micro du clavier
+  if(isMobile||!SR){
+    micBtn.style.display='none';
+    field.style.paddingRight='15px';
+    return;
+  }
+  // Sur ordinateur : micro complet
   const rec=new SR();rec.lang='fr-FR';rec.continuous=true;rec.interimResults=true;
-  let listening=false,base='';
+  let listening=false,base='',finalText='';
   micBtn.addEventListener('click',()=>{
     if(listening){rec.stop();return;}
-    base=field.value?field.value.trim()+' ':'';
+    base=field.value?field.value.trim()+' ':'';finalText='';
     try{rec.start();}catch(e){}
   });
   rec.onstart=()=>{listening=true;micBtn.classList.add('rec');micBtn.textContent='⏹️';hint.textContent='🔴 Parlez… je vous écoute.';};
   rec.onend=()=>{listening=false;micBtn.classList.remove('rec');micBtn.textContent='🎤';hint.textContent='';};
   rec.onerror=(e)=>{hint.textContent=e.error==='not-allowed'?'⚠️ Autorisez le micro dans votre navigateur pour dicter.':'⚠️ Micro indisponible, écrivez au clavier.';};
-  rec.onresult=(ev)=>{let txt='';for(let i=0;i<ev.results.length;i++){txt+=ev.results[i][0].transcript;}field.value=base+txt;};
+  rec.onresult=(ev)=>{
+    let interim='';
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const r=ev.results[i];
+      if(r.isFinal){finalText+=r[0].transcript+' ';}else{interim+=r[0].transcript;}
+    }
+    field.value=base+finalText+interim;
+  };
 })();
 
 const cv=document.getElementById('globe'),cx=cv.getContext('2d');
